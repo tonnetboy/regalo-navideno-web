@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f3e9">
+  <meta name="description" content="Un regalo navideño interactivo para celebrar nuestra historia juntos.">
+  <title>Nuestra Navidad juntos · Un regalo para dos</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="experience.css">
+  <!-- Ajustes para celulares, incluido iPhone Pro Max -->
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+  <!-- ============================================================
+       PERSONALIZACIÓN PRINCIPAL
+       Edita los valores de abajo. Usa comillas dobles y conserva las comas.
+       Las fotos están en la carpeta fotos/. Puedes cambiar sus nombres aquí.
+       El texto de las secciones visuales está más abajo en este mismo HTML.
+       ============================================================ -->
+  <script id="gift-data" type="application/json">{
+  "id": "regalo-publicado-v2",
+  "sourceProject": true,
+  "viewOnly": false,
+  "gift": {
+    "sender": "Estephano",
+    "recipient": "Daviana",
+    "date": "2026-11-13",
+    "place": "Black Soul Café",
+    "mapLocation": "-17.37263, -66.14558",
+    "musicTitle": "Quiero Ver · Café Tacvba",
+    "message": "Un pequeño rincón para celebrar nuestro amor, nuestros recuerdos y todas las Navidades que aún nos quedan por vivir.",
+    "letter": "Mi Niña hermosa,\n\nGracias por ser mi compañía en los días buenos y en los difíciles. Me encanta construir recuerdos contigo, reírnos de nuestras pequeñas cosas y sentir que, donde estés, también está mi hogar.\n\nQue esta Navidad sea una más de tantas que nos quedan por compartir. Te Adoro Te Quiero.",
+    "activities": [
+      "Bailar",
+      "Comer helado",
+      "Comer lo que tú quieras",
+      "Ver una película",
+      "Dar un paseo",
+      "Tomar café",
+      "Cardio tú y yo 😈",
+      "Sorpresa"
+    ],
+    "coupons": [
+      "Cita de manualidades",
+      "Helado para dos",
+      "Baile a elección",
+      "Noche de película",
+      "Masaje relajante para los dos",
+      "Pintura juntos",
+      "Vale por un abrazo",
+      "Vale por un beso",
+      "Vale por una noche de pasión tú y yo"
+    ],
+    "salutation": "mi Davi",
+    "photos": []
+  }
+}</script>
+  <!-- FIN DE PERSONALIZACIÓN PRINCIPAL -->
+  <!-- SOBRE DE ENTRADA · visible al abrir un regalo compartido -->
+  <section class="gift-entry" id="gift-entry" role="dialog" aria-modal="true" aria-labelledby="entry-title" hidden>
+    <div class="entry-stars" aria-hidden="true"></div>
+    <div class="entry-content">
+      <div class="entry-kicker"><span aria-hidden="true">✦</span> UNA SORPRESA DE NAVIDAD <span aria-hidden="true">✦</span></div>
+      <h1 id="entry-title">Para ti, <em id="entry-name">mi amor</em></h1>
+      <button class="entry-open" id="entry-open" type="button" aria-label="Abrir el regalo">
+        <svg class="entry-envelope" viewBox="0 0 400 270" aria-hidden="true">
+          <defs>
+            <linearGradient id="env-paper" x2=".8" y2="1"><stop stop-color="#fff0cc"/><stop offset="1" stop-color="#d6a777"/></linearGradient>
+            <linearGradient id="env-fold" x2=".7" y2="1"><stop stop-color="#f9dfb5"/><stop offset="1" stop-color="#dfae7c"/></linearGradient>
+            <linearGradient id="env-flap" x2=".7" y2="1"><stop stop-color="#fff0ce"/><stop offset="1" stop-color="#e6bd8e"/></linearGradient>
+            <radialGradient id="env-wax" cx=".35" cy=".25" r=".85"><stop stop-color="#ce8269"/><stop offset=".55" stop-color="#ad5945"/><stop offset="1" stop-color="#934333"/></radialGradient>
+          </defs>
+          <rect x="28" y="48" width="344" height="194" rx="9" fill="url(#env-paper)" stroke="#c79a6c" stroke-width="2"/>
+          <g class="entry-letter"><rect x="67" y="61" width="266" height="143" rx="5" fill="#fff3d9" stroke="#d3ad83"/><path d="M95 91h210M95 104h168M95 117h190" stroke="#d8b993" stroke-width="2" stroke-linecap="round"/></g>
+          <path d="M29 56 199 169 371 56v177q0 9-9 9H38q-9 0-9-9Z" fill="url(#env-fold)" stroke="#c6996d" stroke-width="1.5"/>
+          <path d="m30 237 129-95m211 95-129-95" fill="none" stroke="#c69566" stroke-width="2"/>
+          <g class="entry-flap"><path d="M29 57q0-9 9-9h324q9 0 9 9L207 169q-7 5-14 0Z" fill="url(#env-flap)" stroke="#c79a6c" stroke-width="2"/>
+            <path d="m45 59 153 103q2 2 5 0L354 59" fill="none" stroke="#f9e2b9" stroke-width="2"/>
+          </g>
+          <g class="entry-seal">
+            <ellipse cx="200" cy="163" rx="33" ry="33" fill="#602a23" opacity=".22"/>
+            <path d="M200 127
+              C209 127 217 130 223 136
+              C230 142 233 150 233 159
+              C234 168 230 178 224 184
+              C217 191 208 194 199 193
+              C190 193 181 189 175 182
+              C168 175 166 166 167 157
+              C168 148 172 140 179 134
+              C185 129 192 127 200 127Z"
+              fill="url(#env-wax)" stroke="#813c30" stroke-width="1.2"/>
+            <circle cx="200" cy="160" r="26.5" fill="none" stroke="#79392e" stroke-opacity=".55" stroke-width="1.2"/>
+            <circle cx="200" cy="160" r="24.5" fill="none" stroke="#e2a184" stroke-opacity=".62" stroke-width="1"/>
+            <path d="M200 172 C197 169 185 162 185 154
+              C185 147 194 145 200 152
+              C206 145 215 147 215 154
+              C215 162 203 169 200 172Z"
+              fill="#b96b54" stroke="#783b30" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M188 154 C189 150 194 149 198 153"
+              fill="none" stroke="#e4a183" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+          </g>
+        </svg>
+        <span class="entry-button-label">Abrir regalo <span aria-hidden="true">✦</span></span>
+      </button>
+      <p class="entry-hint">Toca el sobre para descubrir tu sorpresa</p>
+    </div>
+  </section>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S3 14.5 3 8.8C3 4 9 2.5 12 7c3-4.5 9-3 9 1.8C21 14.5 12 20 12 20Z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l5-1L20 8a3 3 0 0 0-4-4L5 15l-1 5Z"/></symbol>
+    <symbol id="i-dance" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></symbol>
+    <symbol id="i-ice" viewBox="0 0 24 24"><path d="m7 11 5 11 5-11M6 11h12c3-3 1-6-2-6a4.2 4.2 0 0 0-8 0c-3 0-5 4-2 6Z"/></symbol>
+    <symbol id="i-sushi" viewBox="0 0 24 24"><path d="M3 8c0-4 18-4 18 0v8c0 5-18 5-18 0V8Zm0 0c0 4 18 4 18 0"/><ellipse cx="12" cy="8" rx="4" ry="1.5"/></symbol>
+    <symbol id="i-food" viewBox="0 0 24 24"><path d="M5 3v7q0 3 3 3V3m-6 0v7q0 3 3 3v8m13 0V3q-6 3-6 11h6"/></symbol>
+    <symbol id="i-surprise" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 9c0 5-8 12-8 12S4 14 4 9a8 8 0 0 1 16 0Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></symbol>
+    <symbol id="i-paint" viewBox="0 0 24 24"><path d="M14 4h7v6h-7zM14 7H9v6h3v8H8v-8"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 2c2 6 8 8 8 14a8 8 0 0 1-16 0c0-4 3-8 6-10 0 4 2 5 2 5 2-3 1-6 0-9Z"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4M10 9l5 3-5 3Z"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><path d="m8 22 4-8 4 8M5 13l5-5 4 2 5 3M10 8l2 6"/><circle cx="13" cy="4" r="2.5"/></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6V9Zm14 1h2a3 3 0 0 1 0 6h-2M7 6q-2-2 0-4m5 4q-2-2 0-4"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 10h16v11H4zM2 6h20v4H2zM12 6v15m0-15c-2-6-8-5-6-2 1 2 4 2 6 2Zm0 0c2-6 8-5 6-2-1 2-4 2-6 2Z"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m4 17 5-5 4 4 3-5 5 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+  </svg>
+  <!-- NAVEGACIÓN SUPERIOR -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">✦</span><span>Nuestra Navidad</span></a>
+      <nav class="navigation" aria-label="Recorrido">
+        <a href="#carta">Carta</a><a href="#ruleta">Ruleta</a><a href="#cupones">Cupones</a><a href="#nuestro-lugar">Lugar</a>
+      </nav>
+      <button class="edit-button" id="edit-open" hidden><svg class="icon"><use href="#i-edit"/></svg><span>Personalizar</span></button>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  </header>
+  <main class="page" id="inicio">
+    <!-- PORTADA · título, mensaje y dibujo navideño -->
+  <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> UN REGALO DE NAVIDAD</div>
+        <h1 id="hero-title" tabindex="-1">Nuestra Navidad<br><em>juntos.</em></h1>
+        <p id="hero-message">Un pequeño rincón para celebrar nuestro amor, nuestros recuerdos y todas las Navidades que aún nos quedan por vivir.</p>
+        <a class="primary-button" href="#carta">Empezar el recorrido <svg class="icon"><use href="#i-down"/></svg></a>
+        <div class="dedication"><span>✦</span> <span id="dedication">Con amor, para ti</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><img src="assets/navidad.svg" alt=""><div class="snowfall"></div></div>
+    </section>
+
+    <!-- CARTA DE AMOR -->
+  <section class="story-section reveal" id="carta" aria-labelledby="letter-title">
+      <div class="letter-visual" aria-hidden="true">
+        <div class="letter-halo"></div>
+        <svg viewBox="0 0 320 210" class="envelope-art">
+          <g transform="rotate(-7 160 110)" stroke="#a06450" stroke-width="2" stroke-linejoin="round">
+            <path d="m53 91 107-67 107 67v91H53Z" fill="#c98772"/>
+            <rect x="75" y="35" width="169" height="125" rx="5" fill="#fff4db"/>
+            <path d="M94 56h111m-111 11h125m-125 11h91" stroke="#c9aa88" stroke-width="2"/>
+            <path d="m53 91 107 63 107-63v91H53Z" fill="#e5a68d"/>
+            <path d="m53 182 82-56m132 56-82-56" fill="none"/>
+            <path d="M160 157c-24-15-13-28 0-17 13-11 24 2 0 17Z" fill="#ab574a"/>
+          </g>
+          <g fill="#b88b4b"><path d="m37 48 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><path d="m281 63 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></g>
+        </svg>
+      </div>
+      <div class="story-copy">
+        <div class="section-kicker"><span>✦</span> 01 · UNA CARTA</div>
+        <h2 id="letter-title">Solo para ti</h2>
+        <p>Hay cosas que quiero decirte con calma. Abre esta carta cuando quieras.</p>
+        <details class="letter-details">
+          <summary class="outline-button">Abrir la carta <svg class="icon"><use href="#i-heart"/></svg></summary>
+          <div class="letter-text" id="inline-letter"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- RULETA DE ACTIVIDADES -->
+  <section class="wheel-section reveal" id="ruleta" aria-labelledby="wheel-title">
+      <div class="wheel-copy">
+        <div class="section-kicker"><span>✦</span> 02 · NUESTRO PLAN</div>
+        <h2 id="wheel-title">La ruleta de citas</h2>
+        <p>Gira la ruleta y pulsa parar cuando quieras. La suerte elegirá nuestro próximo plan juntos.</p>
+        <div class="wheel-controls">
+          <button class="primary-button dark-button" id="spin-button" disabled hidden>Girar ruleta <svg class="icon"><use href="#i-arrow"/></svg></button>
+        <span class="wheel-hint" id="wheel-hint">8 ideas para compartir</span>
+        </div>
+        <div class="wheel-result" id="wheel-result" role="status" aria-live="polite" hidden></div>
+        <p class="wheel-fallback" id="wheel-fallback">Modo básico · Usa Girar y Parar en la ruleta. Si el visor bloquea las animaciones, abre el archivo en un navegador.</p><div class="activity-list" id="activity-list" aria-label="Actividades disponibles"></div>
+      </div>
+      <div class="wheel-stage">
+        <input class="fallback-spin" type="radio" name="wheel-mode" id="fallback-spin" aria-label="Girar la ruleta">
+        <input class="fallback-stop" type="radio" name="wheel-mode" id="fallback-stop" aria-label="Parar la ruleta" checked>
+        <div class="wheel-pointer" aria-hidden="true"></div>
+        <svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="Ruleta de actividades"><circle cx="200" cy="200" r="195" fill="#c6a568"/><path d="M200 200 L130.73 32.78 A181 181 0 0 1 269.27 32.78 Z" fill="#e7b49f" stroke="#faf0d5" stroke-width="2"/><g transform="rotate(0.0 200 200)"><text x="200" y="65" text-anchor="middle" font-size="10" fill="#263a30">Bailar</text></g><path d="M200 200 L269.27 32.78 A181 181 0 0 1 367.22 130.73 Z" fill="#e8cf91" stroke="#faf0d5" stroke-width="2"/><g transform="rotate(45.0 200 200)"><text x="200" y="65" text-anchor="middle" font-size="10" fill="#263a30">Comer helado</text></g><path d="M200 200 L367.22 130.73 A181 181 0 0 1 367.22 269.27 Z" fill="#b9cbb2" stroke="#faf0d5" stroke-width="2"/><g transform="rotate(90.0 200 200)"><text x="200" y="65" text-anchor="middle" font-size="10" fill="#263a30">Comer lo que</text><text x="200" y="78" text-anchor="middle" font-size="10" fill="#263a30"> tú quieras</text></g><path d="M200 200 L367.22 269.27 A181 181 0 0 1 269.27 367.22 Z" fill="#dcab9e" stroke="#faf0d5" stroke-width="2"/><g transform="rotate(135.0 200 200)"><text x="200" y="65" text-anchor="middle" font-size="10" fill="#263a30">Ver una pelí</text><text x="200" y="78" text-anchor="middle" font-size="10" fill="#263a30">cula</text></g><path d="M200 200 L269.27 367.22 A181 181 0 0 1 130.73 367.22 Z" fill="#a9c4af" stroke="#faf0d5" stroke-width="2"/><g transform="rotate(180.0 200 200)"><text x="200" y="65" text-anchor="middle" font-size="10" fill="#263a30">Dar un paseo</text></g><path d="M200 200 L130.73 367.22 A181 181 0 0 1 32.78 269.27 Z" fill="#eed9ae" stroke="#faf0d5" stroke-width="2"/><g transform="rotate(225.0 200 200)"><text x="200" y="65" text-anchor="middle" font-size="10" fill="#263a30">Tomar café</text></g><path d="M200 200 L32.78 269.27 A181 181 0 0 1 32.78 130.73 Z" fill="#d6a3a0" stroke="#faf0d5" stroke-width="2"/><g transform="rotate(270.0 200 200)"><text x="200" y="65" text-anchor="middle" font-size="10" fill="#263a30">Cardio tú y </text><text x="200" y="78" text-anchor="middle" font-size="10" fill="#263a30">yo 😈</text></g><path d="M200 200 L32.78 130.73 A181 181 0 0 1 130.73 32.78 Z" fill="#c9bbd8" stroke="#faf0d5" stroke-width="2"/><g transform="rotate(315.0 200 200)"><text x="200" y="65" text-anchor="middle" font-size="10" fill="#263a30">Sorpresa</text></g><circle cx="200" cy="200" r="39" fill="#284536" stroke="#e7ce93" stroke-width="5"/></svg>
+        <div class="wheel-center" aria-hidden="true">✦</div>
+        <div class="fallback-wheel-controls">
+          <label for="fallback-spin">Girar</label>
+          <label for="fallback-stop">Parar</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUPONES PARA RASPAR -->
+  <section class="coupons-section reveal" id="cupones" aria-labelledby="coupon-title">
+      <div class="section-kicker"><span>✦</span> 03 · PARA CANJEAR</div>
+      <h2 id="coupon-title">Cupones de amor</h2>
+      <p class="section-intro">Raspa cada tarjeta para descubrir su cupón. Cuando quieras usarlo, puedes canjearlo aquí.</p>
+      <div class="coupon-grid" id="coupon-grid"><details class="fallback-coupon"><summary>Descubrir cupón 01</summary><p>Cita de sushi</p></details><details class="fallback-coupon"><summary>Descubrir cupón 02</summary><p>Helado para dos</p></details><details class="fallback-coupon"><summary>Descubrir cupón 03</summary><p>Baile a elección</p></details><details class="fallback-coupon"><summary>Descubrir cupón 04</summary><p>Noche de película</p></details><details class="fallback-coupon"><summary>Descubrir cupón 05</summary><p>Masaje relajante para los dos</p></details><details class="fallback-coupon"><summary>Descubrir cupón 06</summary><p>Pintura juntos</p></details><details class="fallback-coupon"><summary>Descubrir cupón 07</summary><p>Vale por un abrazo</p></details><details class="fallback-coupon"><summary>Descubrir cupón 08</summary><p>Vale por un beso</p></details><details class="fallback-coupon"><summary>Descubrir cupón 09</summary><p>Vale por una noche de pasión tú y yo</p></details></div>
+    </section>
+
+    <!-- RECUERDOS · contador y fotografías -->
+  <section class="memories-section reveal" id="recuerdos" aria-labelledby="memory-title">
+      <div>
+        <div class="section-kicker"><span>✦</span> 04 · NUESTRA HISTORIA</div>
+        <h2 id="memory-title">Nuestro tiempo juntos</h2>
+        <p>Un contador de nuestra historia y un lugar para guardar las fotos que más queremos.</p>
+      </div>
+      <div class="memory-actions">
+        <div class="live-clock" id="live-clock" aria-label="Tiempo juntos"></div>
+        <button class="outline-button" data-panel="memories" id="memories-open"><svg class="icon"><use href="#i-photo"/></svg> <span id="memories-label">Ver recuerdos</span></button>
+      </div>
+      <div class="photo-wall" id="photo-wall" aria-label="Fotos de nuestros recuerdos" hidden></div>
+    </section>
+    <!-- LUGAR DEL ENCUENTRO · mapa -->
+  <section class="place-section reveal" id="nuestro-lugar" aria-labelledby="place-title">
+      <div class="map-stage" id="map-stage">
+        <svg class="map-art" viewBox="0 0 520 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><pattern id="blocks" width="82" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(-13 260 130)"><rect width="82" height="60" fill="#e8ddc5"/><rect x="7" y="7" width="68" height="46" rx="5" fill="#d6c8ab" stroke="#c7b899"/><path d="M11 30h60M41 10v40" stroke="#e5d8bf" stroke-width="2"/></pattern></defs>
+          <path fill="url(#blocks)" d="M0 0h520v260H0z"/>
+          <path d="M0 160 92 137l46 55-28 68H0Z M360 0h160v55l-100 22Z" fill="#b8c7a7" stroke="#a2b392" stroke-width="2"/>
+          <g fill="none" stroke="#bcae91" stroke-width="20"><path d="M-20 75 540 182"/><path d="M190-20 291 285"/></g>
+          <g fill="none" stroke="#f7ecd6" stroke-width="15"><path d="M-20 75 540 182"/><path d="M190-20 291 285"/></g>
+          <path d="M-20 220Q190 130 540 35" fill="none" stroke="#f4e8d2" stroke-width="8"/>
+          <g transform="translate(261 121)"><ellipse cy="22" rx="18" ry="5" fill="#735c46" opacity=".22"/><path d="M0 19S-19 4-19-9a19 19 0 1 1 38 0C19 4 0 19 0 19Z" fill="#a95e4b" stroke="#fff2d8" stroke-width="3"/><path d="M0 0c-13-8-8-15 0-9 8-6 13 1 0 9Z" fill="#f8e2bd"/></g>
+        </svg>
+        <span class="map-caption" id="map-caption">Mapa ilustrado</span>
+      </div>
+      <div class="story-copy">
+        <div class="section-kicker"><span>✦</span> 05 · DONDE TODO EMPEZÓ</div>
+        <h2 id="place-title">Nuestro lugar</h2>
+        <p id="meeting-date">Nuestra fecha especial.</p>
+        <label class="branch-field" id="branch-field">Sucursal
+          <select id="branch-select">
+            
+            <option value="custom" hidden>Ubicación personalizada</option>
+          </select>
+        </label>
+        <div class="place-actions">
+          <button class="outline-button" id="show-map"><svg class="icon"><use href="#i-pin"/></svg> Ver mapa</button>
+          <a class="text-link" id="maps-link" target="_blank" rel="noopener noreferrer">Abrir en Google Maps ↗</a>
+        </div>
+        <p class="small-note" id="map-note">La ubicación exacta se puede añadir en Personalizar.</p>
+      </div>
+    </section>
+    <!-- CANCIÓN · el enlace musical se configura en experience.js -->
+  <section class="music-section reveal" aria-labelledby="music-heading">
+      <div class="record-art" aria-hidden="true"><span>✦</span></div>
+      <div>
+        <div class="section-kicker"><span>✦</span> 06 · NUESTRA CANCIÓN</div>
+        <h2 id="music-heading">Quiero Ver · Café Tacvba</h2>
+        <p>Una canción para acompañar este recuerdo.</p>
+        <audio id="gift-audio" controls preload="metadata" hidden></audio>
+        <a class="outline-button" id="spotify-link" href="https://open.spotify.com/track/4SgHTtN1fi2akP4jNKZf95" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-music"/></svg> Escuchar en Spotify ↗</a>
+      </div>
+    </section>
+    <footer><span>✦</span> Hecho con amor, para celebrar lo nuestro. <a href="#inicio">Volver arriba ↑</a></footer>
+  </main>
+  <!-- VENTANAS INTERACTIVAS -->
+  <dialog id="panel-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner"><button class="close-button" id="dialog-close" aria-label="Cerrar">×</button><div id="dialog-content"></div></div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <!-- SCRIPTS · lógica del editor y las interacciones -->
+  <script src="recuerdos.js"></script>
+  <script src="app.js"></script>
+  <script src="experience.js"></script>
+</body>
+</html>
