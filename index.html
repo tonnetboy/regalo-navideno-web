@@ -19,18 +19,18 @@
        El texto de las secciones visuales está más abajo en este mismo HTML.
        ============================================================ -->
   <script id="gift-data" type="application/json">{
-  "id": "regalo-publico-v1",
+  "id": "regalo-publicado-v2",
   "sourceProject": true,
+  "viewOnly": true,
   "gift": {
-    "sender": "",
-    "recipient": "mi amor",
-    "date": "2026-01-01",
-    "place": "Nuestro lugar",
-    "mapLocation": "",
-    "musicTitle": "Nuestra canción",
-    "message": "Un pequeño rincón para celebrar nuestra historia juntos.",
-    "letter": "Mi amor,\n\nGracias por compartir tantos momentos conmigo. Que sigan llegando muchos más.",
-    "photos": [],
+    "sender": "Estephano",
+    "recipient": "Daviana",
+    "date": "2026-11-13",
+    "place": "Black Soul Café",
+    "mapLocation": "-17.37263, -66.14558",
+    "musicTitle": "Quiero Ver · Café Tacvba",
+    "message": "Un pequeño rincón para celebrar nuestro amor, nuestros recuerdos y todas las Navidades que aún nos quedan por vivir.",
+    "letter": "Mi Niña hermosa,\n\nGracias por ser mi compañía en los días buenos y en los difíciles. Me encanta construir recuerdos contigo, reírnos de nuestras pequeñas cosas y sentir que, donde estés, también está mi hogar.\n\nQue esta Navidad sea una más de tantas que nos quedan por compartir. Te Adoro Te Quiero.",
     "activities": [
       "Bailar",
       "Comer helado",
@@ -38,20 +38,22 @@
       "Ver una película",
       "Dar un paseo",
       "Tomar café",
-      "Jugar juntos",
+      "Cardio tú y yo 😈",
       "Sorpresa"
     ],
     "coupons": [
-      "Una cita",
+      "Cita de manualidades",
       "Helado para dos",
-      "Un baile",
+      "Baile a elección",
       "Noche de película",
       "Masaje relajante para los dos",
       "Pintura juntos",
       "Vale por un abrazo",
       "Vale por un beso",
-      "Una noche especial"
-    ]
+      "Vale por una noche de pasión tú y yo"
+    ],
+    "salutation": "mi Davi",
+    "photos": []
   }
 }</script>
   <!-- FIN DE PERSONALIZACIÓN PRINCIPAL -->
@@ -67,7 +69,7 @@
             <linearGradient id="env-paper" x2=".8" y2="1"><stop stop-color="#fff0cc"/><stop offset="1" stop-color="#d6a777"/></linearGradient>
             <linearGradient id="env-fold" x2=".7" y2="1"><stop stop-color="#f9dfb5"/><stop offset="1" stop-color="#dfae7c"/></linearGradient>
             <linearGradient id="env-flap" x2=".7" y2="1"><stop stop-color="#fff0ce"/><stop offset="1" stop-color="#e6bd8e"/></linearGradient>
-            <radialGradient id="env-wax" cx=".35" cy=".25" r=".8"><stop stop-color="#d9876d"/><stop offset=".65" stop-color="#a44738"/><stop offset="1" stop-color="#713024"/></radialGradient>
+            <radialGradient id="env-wax" cx=".35" cy=".25" r=".85"><stop stop-color="#ce8269"/><stop offset=".55" stop-color="#ad5945"/><stop offset="1" stop-color="#934333"/></radialGradient>
           </defs>
           <rect x="28" y="48" width="344" height="194" rx="9" fill="url(#env-paper)" stroke="#c79a6c" stroke-width="2"/>
           <g class="entry-letter"><rect x="67" y="61" width="266" height="143" rx="5" fill="#fff3d9" stroke="#d3ad83"/><path d="M95 91h210M95 104h168M95 117h190" stroke="#d8b993" stroke-width="2" stroke-linecap="round"/></g>
@@ -76,9 +78,27 @@
           <g class="entry-flap"><path d="M29 57q0-9 9-9h324q9 0 9 9L207 169q-7 5-14 0Z" fill="url(#env-flap)" stroke="#c79a6c" stroke-width="2"/>
             <path d="m45 59 153 103q2 2 5 0L354 59" fill="none" stroke="#f9e2b9" stroke-width="2"/>
           </g>
-          <g class="entry-seal"><path d="M200 128c8-3 12 3 19 5 8 2 8 10 12 16 5 7 1 13 0 20-1 9-8 12-14 17-6 6-14 4-21 6-8 2-14-3-21-7-8-4-9-12-12-19-3-8 2-14 6-21 4-8 12-9 19-13 5-3 8-3 12-4Z" fill="url(#env-wax)" stroke="#873b2d" stroke-width="2"/>
-            <circle cx="198" cy="160" r="23" fill="none" stroke="#e49a7b" stroke-opacity=".65" stroke-width="1.5"/>
-            <path d="M198 173s-15-9-15-17c0-8 10-11 15-3 5-8 15-5 15 3 0 8-15 17-15 17Z" fill="#e5a087" stroke="#873b2d" stroke-width="1.5"/>
+          <g class="entry-seal">
+            <ellipse cx="200" cy="163" rx="33" ry="33" fill="#602a23" opacity=".22"/>
+            <path d="M200 127
+              C209 127 217 130 223 136
+              C230 142 233 150 233 159
+              C234 168 230 178 224 184
+              C217 191 208 194 199 193
+              C190 193 181 189 175 182
+              C168 175 166 166 167 157
+              C168 148 172 140 179 134
+              C185 129 192 127 200 127Z"
+              fill="url(#env-wax)" stroke="#813c30" stroke-width="1.2"/>
+            <circle cx="200" cy="160" r="26.5" fill="none" stroke="#79392e" stroke-opacity=".55" stroke-width="1.2"/>
+            <circle cx="200" cy="160" r="24.5" fill="none" stroke="#e2a184" stroke-opacity=".62" stroke-width="1"/>
+            <path d="M200 172 C197 169 185 162 185 154
+              C185 147 194 145 200 152
+              C206 145 215 147 215 154
+              C215 162 203 169 200 172Z"
+              fill="#b96b54" stroke="#783b30" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M188 154 C189 150 194 149 198 153"
+              fill="none" stroke="#e4a183" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
           </g>
         </svg>
         <span class="entry-button-label">Abrir regalo <span aria-hidden="true">✦</span></span>
@@ -255,6 +275,7 @@
   </dialog>
   <div class="toast" id="toast" role="status"></div>
   <!-- SCRIPTS · lógica del editor y las interacciones -->
+  <script src="recuerdos.js"></script>
   <script src="app.js"></script>
   <script src="experience.js"></script>
 </body>
