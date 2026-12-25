@@ -34,6 +34,7 @@ const defaults = {
 const seedNode = document.querySelector('#gift-data');
 let seedGift = {};
 try { seedGift = JSON.parse(seedNode?.textContent || '{}'); } catch { seedGift = {}; }
+if (seedGift.gift && Array.isArray(window.PUBLIC_PHOTOS)) seedGift.gift.photos = window.PUBLIC_PHOTOS;
 // Shared gifts and downloaded copies open without the editor.
 const isViewer = location.hash.startsWith('#regalo=') || seedGift.viewOnly === true;
 document.documentElement.classList?.toggle('view-only', isViewer);
@@ -561,7 +562,7 @@ const entry = document.querySelector('#gift-entry');
 if (entry && isViewer && (sharedGift || seedGift.viewOnly)) {
   const openEntry = document.querySelector('#entry-open');
   const background = [document.querySelector('.site-header'), document.querySelector('main')].filter(Boolean);
-  document.querySelector('#entry-name').textContent = gift.recipient.trim() || 'mi amor';
+  document.querySelector('#entry-name').textContent = gift.salutation || gift.recipient.trim() || 'mi amor';
   const stars = entry.querySelector('.entry-stars');
   for (let i = 0; i < 24; i++) {
     const star = document.createElement('i');
